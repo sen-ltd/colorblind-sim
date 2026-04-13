@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colorblind Simulator</title>
+  <meta name="description" content="Color vision deficiency simulator with 8 CVD types, image transformation, and WCAG contrast checker." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1 data-i18n="title">Colorblind Simulator</h1>
+        <p class="subtitle" data-i18n="subtitle">Color vision deficiency simulation &amp; WCAG contrast checker</p>
+      </div>
+      <div class="header-controls">
+        <button id="lang-btn" class="ctrl-btn" aria-label="Toggle language">日本語</button>
+        <button id="theme-btn" class="ctrl-btn" aria-label="Toggle theme" data-i18n="themeToggle">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Image simulation section -->
+    <section class="section" aria-labelledby="img-heading">
+      <h2 id="img-heading" data-i18n="imageSection">Image Simulation</h2>
+
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Upload image">
+        <span class="drop-icon" aria-hidden="true">🖼</span>
+        <span class="drop-label" data-i18n="dropZone">Drop an image here or click to upload</span>
+        <input type="file" id="file-input" accept="image/*" hidden />
+      </div>
+
+      <div id="cvd-grid" class="cvd-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Contrast checker section -->
+    <section class="section" aria-labelledby="contrast-heading">
+      <h2 id="contrast-heading" data-i18n="colorSection">Color Contrast Checker</h2>
+
+      <div class="contrast-panel">
+        <div class="color-inputs">
+          <div class="color-field">
+            <label for="color1" data-i18n="color1Label">Foreground</label>
+            <div class="color-row">
+              <input type="color" id="color1" value="#000000" />
+              <input type="text" id="hex1" class="hex-input" value="#000000" maxlength="7" spellcheck="false" />
+            </div>
+          </div>
+          <div class="color-field">
+            <label for="color2" data-i18n="color2Label">Background</label>
+            <div class="color-row">
+              <input type="color" id="color2" value="#ffffff" />
+              <input type="text" id="hex2" class="hex-input" value="#FFFFFF" maxlength="7" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+
+        <div class="contrast-result">
+          <div class="ratio-display">
+            <span class="ratio-label" data-i18n="contrastRatio">Contrast Ratio</span>
+            <span id="contrast-ratio" class="ratio-value">21.00:1</span>
+          </div>
+          <table class="wcag-table" aria-label="WCAG levels">
+            <thead>
+              <tr>
+                <th></th>
+                <th data-i18n="normalText">Normal text</th>
+                <th data-i18n="largeText">Large text</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AA</td>
+                <td><span id="badge-aan" class="badge pass" data-i18n="pass">Pass</span></td>
+                <td><span id="badge-aal" class="badge pass" data-i18n="pass">Pass</span></td>
+              </tr>
+              <tr>
+                <td>AAA</td>
+                <td><span id="badge-aaan" class="badge pass" data-i18n="pass">Pass</span></td>
+                <td><span id="badge-aaal" class="badge pass" data-i18n="pass">Pass</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-preview-wrap">
+          <p id="contrast-preview" class="contrast-preview" data-i18n="preview">Preview text</p>
+        </div>
+      </div>
+
+      <p class="wcag-note" data-i18n="wcagInfo">WCAG 2.1 – AA requires 4.5:1 (normal) / 3:1 (large); AAA requires 7:1 / 4.5:1</p>
+    </section>
+
+    <!-- Safe color suggestions -->
+    <section class="section" aria-labelledby="suggest-heading">
+      <h2 id="suggest-heading" data-i18n="suggestionsTitle">Safe Color Pairs</h2>
+      <p class="section-desc" data-i18n="suggestionsDesc">Colors distinguishable in most CVD types</p>
+      <div id="suggest-grid" class="suggest-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://sen.ltd" target="_blank" rel="noopener">SEN LLC</a> · <a href="https://github.com/sen-ltd/colorblind-sim" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
