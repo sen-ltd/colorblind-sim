@@ -59,3 +59,10 @@ colorblind-sim/
 ## License
 
 MIT © 2026 SEN LLC (SEN 合同会社)
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/colorblind-sim/
+- 📝 dev.to: https://dev.to/sendotltd/simulating-8-types-of-color-blindness-in-the-browser-with-3x3-matrices-p7g
+<!-- /sen-publish:links -->
